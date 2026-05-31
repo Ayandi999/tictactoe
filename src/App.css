@@ -1,0 +1,198 @@
+.game-container {
+  --cyber-bg: #05050a;
+  --cyber-cyan: #00f0ff;
+  --cyber-pink: #ff0055;
+  --cyber-yellow: #fcee0a;
+  --cyber-dark-blue: #0d0e1c;
+  --cyber-border: rgba(0, 240, 255, 0.2);
+  --cyber-glow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.2);
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  flex-grow: 1;
+  background-color: var(--cyber-bg);
+  background-image: 
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+    linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 4px, 6px 100%;
+  color: #ffffff;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.game-title {
+  font-size: 3.5rem;
+  line-height: 1.2;
+  padding: 10px 0;
+  margin-bottom: 25px;
+  background: linear-gradient(135deg, var(--cyber-yellow), var(--cyber-pink));
+  color: var(--cyber-yellow);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  letter-spacing: -2px;
+  display: block;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgba(252, 238, 10, 0.4);
+  font-family: var(--mono);
+}
+
+.status-message {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  padding: 12px 28px;
+  background: var(--cyber-dark-blue);
+  border-radius: 4px;
+  border: 2px solid var(--cyber-cyan);
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: var(--cyber-glow);
+  font-family: var(--mono);
+  clip-path: polygon(0 0, 95% 0, 100% 30%, 100% 100%, 5% 100%, 0 70%);
+}
+
+.player-x {
+  color: var(--cyber-cyan);
+  text-shadow: 0 0 10px var(--cyber-cyan);
+  font-weight: 900;
+}
+
+.player-o {
+  color: var(--cyber-pink);
+  text-shadow: 0 0 10px var(--cyber-pink);
+  font-weight: 900;
+}
+
+.draw-text {
+  color: #a0a0b0;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.winner-text {
+  animation: pulse 1s infinite alternate;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 16px;
+  margin-bottom: 2.5rem;
+  background: rgba(0, 240, 255, 0.1);
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--cyber-border);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+}
+
+.cell {
+  background: var(--cyber-dark-blue);
+  border: 2px solid var(--cyber-border);
+  border-radius: 4px;
+  font-size: 3rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease-out;
+  color: #fff;
+  font-family: var(--mono);
+}
+
+.cell:hover:not(:disabled) {
+  background: rgba(0, 240, 255, 0.15);
+  border-color: var(--cyber-cyan);
+  box-shadow: 0 0 12px var(--cyber-cyan);
+  transform: scale(1.05);
+}
+
+.cell:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.filled-x {
+  color: var(--cyber-cyan);
+  text-shadow: 0 0 15px var(--cyber-cyan), 0 0 5px #ffffff;
+  border-color: var(--cyber-cyan);
+}
+
+.filled-o {
+  color: var(--cyber-pink);
+  text-shadow: 0 0 15px var(--cyber-pink), 0 0 5px #ffffff;
+  border-color: var(--cyber-pink);
+}
+
+.winning-cell {
+  background: var(--cyber-pink) !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+  text-shadow: 0 0 10px #ffffff;
+  box-shadow: 0 0 20px var(--cyber-pink);
+  animation: win-pulse 0.8s infinite alternate;
+}
+
+.restart-btn {
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 900;
+  padding: 14px 32px;
+  border-radius: 4px;
+  border: 2px solid var(--cyber-pink);
+  color: #ffffff;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  clip-path: polygon(0 0, 90% 0, 100% 35%, 100% 100%, 10% 100%, 0 65%);
+}
+
+.restart-btn:hover {
+  background: var(--cyber-pink);
+  box-shadow: 0 0 15px var(--cyber-pink);
+  transform: translateY(-2px);
+}
+
+.restart-btn:active {
+  transform: translateY(0);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes win-pulse {
+  from {
+    transform: scale(1);
+    box-shadow: 0 0 10px var(--cyber-pink);
+  }
+  to {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px var(--cyber-pink);
+  }
+}
+
+@media (max-width: 480px) {
+  .board-grid {
+    grid-template-columns: repeat(3, 85px);
+    grid-template-rows: repeat(3, 85px);
+    gap: 12px;
+    padding: 12px;
+  }
+  
+  .cell {
+    font-size: 2.25rem;
+  }
+}
